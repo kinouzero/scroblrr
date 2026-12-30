@@ -1,0 +1,25 @@
+name: Optional macOS probe
+on:
+  pull_request:
+    paths:
+      - 'collector/macos_media.swift'
+      - 'collector/macos_media_info.plist'
+      - 'collector/test_macos_probe.swift'
+      - '.github/workflows/macos.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    name: macOS probe
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: |
+          swiftc -parse-as-library -D STREAMRR_TEST collector/macos_media.swift collector/test_macos_probe.swift -o "$RUNNER_TEMP/probe-test"
+          "$RUNNER_TEMP/probe-test"

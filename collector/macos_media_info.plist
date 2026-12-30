@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key>
+    <string>dev.streamrr.macos-media-probe</string>
+    <key>CFBundleName</key>
+    <string>scroblrr</string>
+    <key>NSAppleEventsUsageDescription</key>
+    <string>Scroblrr lit le titre et la progression des médias dans les applications ouvertes.</string>
+</dict>
+</plist>

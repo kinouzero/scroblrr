@@ -1,0 +1,20 @@
+{
+  "name": "scroblrr",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check activity.js && node --check events.js && node --check series.js && node --check timeline.js && node --check public/activity.js && node --check public/series.js && node --check operations.js && node --check insights.js && node --check playback-evidence.js && node --check public/dashboard.js && node --check backup.js && node --check history.js && node --check accounts.js && node --check catalog.js && node --check credentials.js && node --check lan.js && node --check logger.js && node --check machine.js && node --check mail.js && node --check playback.js && node --check destinations.js && node --check media.js && node --check media-servers.js && node --check oidc.js && node --check pairing.js && node --check passkeys.js && node --check server.js && node --check simkl.js && node --check storage.js && node --check workspace.js && node --check push.js && node --check public/mobile.js && node --check public/sw.js && node --check public/app.js && node --check public/identity.js && node --check public/theme.js && node --check watch.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@simplewebauthn/server": "14.1.0",
+    "nodemailer": "10.6.2",
+    "openid-client": "6.9.1",
+    "web-push": "4.0.0"
+  }
+}

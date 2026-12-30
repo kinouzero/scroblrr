@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">scroblrr</string>
+    <string name="collector_title">Collecteur scroblrr</string>
+    <string name="server_address">Adresse HTTPS de scroblrr</string>
+    <string name="collector_key">Clé de collecteur du compte</string>
+    <string name="save_settings">Enregistrer</string>
+    <string name="invalid_settings">Saisis une adresse HTTPS et une clé de collecteur valide.</string>
+    <string name="allow_media_sessions">Autoriser l’accès aux sessions</string>
+    <string name="settings_unavailable">Cet appareil ne propose pas les réglages d’accès requis.</string>
+    <string name="disconnect">Déconnecter</string>
+    <string name="configuration_needed">Enregistre l’adresse de scroblrr et la clé de ton compte.</string>
+    <string name="permission_needed">Android demande l’accès aux notifications pour lister les sessions multimédias.</string>
+    <string name="delivery_accepted">Dernier signal reçu par scroblrr.</string>
+    <string name="delivery_unavailable">Envoi impossible. Vérifie l’adresse et la clé de collecteur.</string>
+    <string name="waiting_for_playback">En attente d’une lecture exposée par Android.</string>
+</resources>

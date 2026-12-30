@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+  <link rel="icon" href="/icon-192.png">
+  <title>Scroblrr — Tableau de bord</title>
+  <script src="/theme.js"></script>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="silk" x1="0" y1="0" x2=".95" y2=".25">
+        <stop stop-color="#340b26"/><stop offset=".46" stop-color="#980824"/>
+        <stop offset=".76" stop-color="#ff334c"/><stop offset="1" stop-color="#61001b"/>
+      </linearGradient>
+      <linearGradient id="fold" x1="0" y1="1" x2=".72" y2=".25">
+        <stop stop-color="#140d1b"/><stop offset=".5" stop-color="#48051f"/>
+        <stop offset=".88" stop-color="#b40a2d"/><stop offset="1" stop-color="#ff4754"/>
+      </linearGradient>
+      <symbol id="ribbons" viewBox="0 0 760 360" preserveAspectRatio="xMidYMid slice">
+        <path fill="url(#fold)" d="M0 360C425 290 360 40 620-10H780V370Z"/>
+        <path fill="url(#silk)" d="M0 360C455 310 388 79 692-10H780V370Z"/>
+        <path fill="url(#fold)" d="M125 370C547 297 441 104 764-8H780V370Z"/>
+        <path fill="url(#silk)" d="M255 370C507 340 541 146 774 78V370Z"/>
+        <path fill="url(#fold)" d="M312 370C545 305 605 162 770 135V370Z"/>
+        <path fill="#190c19" opacity=".8" d="M408 370C602 257 658 253 770 224V370Z"/>
+      </symbol>
+    </defs>
+  </svg>
+  <header class="masthead">
+    <div class="shell topbar">
+      <a class="brand" href="/" aria-label="Scroblrr, accueil"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <path fill="#970d2e" d="M3 9Q3 4 8 7L28 18Q32 20 28 23L8 35Q3 38 3 32Z"/>
+          <path fill="#ff384e" d="M11 5Q11 0 16 3L36 15Q40 18 36 21L16 33Q11 36 11 31Z"/>
+          <path fill="white" d="M17 11L29 18 17 25Z"/>
+        </svg><span>scroblrr</span></a>
+      <button class="theme-toggle" id="theme-toggle" type="button" role="switch" aria-label="Mode sombre" aria-checked="false" hidden>
+        <span class="theme-track" aria-hidden="true">
+          <span class="theme-sun"></span>
+          <span class="theme-moon"></span>
+        </span>
+      </button>
+      <div class="account-actions" id="account-actions" hidden>
+        <button type="button" class="icon-button" id="search-open" aria-label="Rechercher dans la bibliothèque" aria-haspopup="dialog" aria-controls="search-dialog" aria-keyshortcuts="Control+k Meta+k" title="Rechercher (Ctrl ou ⌘ K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+        </button>
+        <button class="account-profile-button" id="account-open" type="button" aria-label="Mon compte" title="Mon compte" aria-haspopup="dialog" aria-controls="account">
+          <span class="account-avatar" id="account-avatar" aria-hidden="true"></span>
+        </button>
+        <strong id="account-name"></strong>
+        <div class="account-buttons">
+          <button class="icon-button" id="private-open" type="button" aria-label="Mode privé" title="Mode privé" aria-haspopup="dialog" aria-controls="private-dialog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5z"/><rect x="9" y="10" width="6" height="5" rx="1"/><path d="M10 10V8a2 2 0 1 1 4 0v2"/>
+            </svg>
+          </button>
+          <button class="icon-button" id="alerts-open" type="button" aria-label="Notifications" title="Notifications" aria-haspopup="dialog" aria-controls="alerts-dialog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5.5 10a6.5 6.5 0 1 1 13 0c0 3 1 4.5 2 6H3.5c1-1.5 2-3 2-6ZM10 20a2.5 2.5 0 0 0 4 0M12 2v1.5"/>
+            </svg>
+            <span id="alert-count" hidden></span>
+          </button>
+          <button class="icon-button subtle" id="settings-open" type="button" aria-label="Paramètres" title="Paramètres" aria-haspopup="dialog" aria-controls="settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 3h4l.7 2.4 1.6.9 2.4-.6 2 3.5-1.7 1.8v2l1.7 1.8-2 3.5-2.4-.6-1.6.9L14 21h-4l-.7-2.4-1.6-.9-2.4.6-2-3.5L5 13v-2L3.3 9.2l2-3.5 2.4.6 1.6-.9L10 3Z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+          <button class="icon-button subtle" id="logout" type="button" aria-label="Se déconnecter" title="Se déconnecter">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 20H5V4h7M9 12h12m-4-4 4 4-4 4"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="shell dashboard" id="dashboard" hidden>
+    <h1 class="visually-hidden">Accueil</h1>
+    <div id="notice" class="notice" role="status" hidden></div>
+    <p id="alert-banner" role="status" hidden></p>
+    <div id="private-banner" hidden>
+      <strong id="private-until" role="status"></strong>
+      <button type="button" class="subtle" id="private-stop">Reprendre le suivi</button>
+    </div>
+    <div id="dashboard-layout" class="dashboard-grid">
+      <section class="now-playing" id="now-playing" aria-labelledby="now-playing-title">
+        <h2 id="now-playing-title" class="visually-hidden">En cours</h2>
+        <div class="playback-empty" id="playback-empty" aria-busy="true">
+          <svg class="ribbons" aria-hidden="true"><use href="#ribbons"/></svg>
+          <div class="media-copy">
+            <h2 id="playback-empty-title">Recherche de lectures…</h2>
+            <p>Les lectures détectées apparaîtront ici automatiquement.</p>
+          </div>
+        </div>
+        <template id="media-template">
+          <li class="media-card">
+            <svg class="ribbons" aria-hidden="true"><use href="#ribbons"/></svg>
+            <div class="media-artwork" aria-hidden="true"></div>
+            <div class="media-copy">
+              <p class="media-platform"><span role="img"></span><span class="tracking-state">En cours</span></p>
+              <h2></h2>
+              <p class="media-episode"></p>
+              <p class="media-source"></p>
+            </div>
+            <button type="button" class="tracking-toggle">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>
+                <path class="tracking-slash" d="M3 3l18 18"/>
+              </svg>
+              <span></span>
+            </button>
+            <div class="media-timeline"><progress></progress><p class="media-time" aria-hidden="true"></p></div>
+          </li>
+        </template>
+        <ul class="media-cards" id="now-playing-cards" hidden></ul>
+      </section>
+      <section id="watch-history" aria-labelledby="history-title">
+        <div class="history-heading">
+          <h2 id="history-title" tabindex="-1"><span id="library-title">Historique</span> <span id="watch-count" class="count"></span></h2>
+          <button type="button" id="stats-open" aria-haspopup="dialog" aria-controls="stats-dialog">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 19v-5M12 19V5M19 19V9"/></svg>
+            Statistiques
+          </button>
+        </div>
+        <div class="library-views" id="library-views" role="group" aria-label="Contenu de la bibliothèque">
+          <button type="button" id="library-history" aria-controls="history-panel" aria-pressed="true">Visionnages</button>
+          <button type="button" id="library-continue" aria-controls="series-feed" aria-pressed="false">À poursuivre</button>
+          <button type="button" id="library-calendar" aria-controls="series-feed" aria-pressed="false">Sorties</button>
+        </div>
+        <details id="waiting" hidden>
+          <summary><span id="waiting-summary"></span><span class="waiting-count" id="waiting-blocked" hidden></span></summary>
+          <ul id="waiting-list"></ul>
+        </details>
+        <section id="series-feed" class="panel" aria-labelledby="feed-label" hidden>
+          <h3 id="feed-label" class="visually-hidden">À poursuivre</h3>
+          <p id="feed-source" class="stats-note" hidden>Diffusions annoncées sur 90 jours. Les dates peuvent varier selon ta plateforme et ton pays.</p>
+          <div id="feed-results"></div>
+          <p id="feed-status" class="stats-note" role="status"></p>
+          <button type="button" class="subtle" id="feed-retry" hidden>Réessayer</button>
+        </section>
+        <form class="history-filters" id="history-filters" role="search" aria-label="Rechercher dans l’historique">
+          <div class="search-tools">
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 6 6"/></svg>
+              <input type="search" name="q" placeholder="Rechercher un film, une série…" aria-label="Titre du film ou de la série" maxlength="200" autocomplete="off">
+            </label>
+            <button type="button" class="subtle" id="filter-toggle" aria-expanded="false" aria-controls="filter-fields">
+              <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M3 7h6m4 0h8M3 17h10m4 0h4"/><circle cx="11" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+              Filtres <span id="filter-count" class="count"></span>
+            </button>
+          </div>
+          <div id="filter-fields" hidden>
+            <label>Plateforme<select name="platform"><option value="">Toutes</option></select></label>
+            <label>Type<select name="kind"><option value="">Tous</option><option value="series">Séries et anime</option><option value="movies">Films</option></select></label>
+            <label>Synchronisation<select name="delivery"><option value="">Toutes</option><option value="sent">Synchronisé</option><option value="pending">En attente</option><option value="failed">Échec ou à vérifier</option><option value="local">Sans tracker</option></select></label>
+            <label>Du<input name="from" type="date"></label>
+            <label>Au<input name="until" type="date"></label>
+            <button type="reset" class="subtle">Réinitialiser</button>
+          </div>
+          <p class="feedback" id="filter-message" role="status"></p>
+        </form>
+        <div class="panel history-panel" id="history-panel">
+          <div class="empty" id="empty">
+            <div class="empty-icon" aria-hidden="true"></div>
+            <h3 id="empty-title">Chargement de l’historique…</h3>
+            <p id="empty-text"></p>
+            <button class="subtle" id="simkl-settings-open" type="button" hidden>Configurer SIMKL</button>
+          </div>
+          <ul id="history" class="history" aria-label="Liste des visionnages"></ul>
+          <nav class="history-pagination" id="history-pagination" aria-label="Pages de l’historique" hidden>
+            <button type="button" class="subtle" id="history-previous" aria-controls="history">Précédente</button>
+            <p id="history-page" aria-live="polite"></p>
+            <button type="button" class="subtle" id="history-next" aria-controls="history">Suivante</button>
+          </nav>
+        </div>
+      </section>
+      <div class="sidebar">
+        <section id="devices" aria-labelledby="automatic-title">
+          <div class="reader-tools">
+            <h2 id="automatic-title">Lecteurs <span id="reader-count" class="count"></span></h2>
+            <button type="button" id="health-open" aria-haspopup="dialog" aria-controls="health-dialog">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M1 12h5l4-9 4 18 4-9h5"/></svg>
+              Santé
+            </button>
+          </div>
+          <div class="panel automatic">
+            <p id="automatic-status">Chargement des lecteurs…</p>
+            <ul class="device-list" id="automatic-players" aria-label="Lecteurs détectés" hidden></ul>
+          </div>
+        </section>
+        <section id="sync" aria-labelledby="trackers-title">
+          <h2 id="trackers-title">Synchronisation</h2>
+          <div class="panel trackers">
+            <p id="tracker-summary"></p>
+            <button type="button" id="manage-trackers" aria-haspopup="dialog" aria-controls="settings">
+              Gérer les connexions <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <section class="shell sign-in" id="sign-in" aria-labelledby="auth-title" hidden>
+    <div class="panel sign-in-layout">
+      <div class="sign-in-visual">
+        <svg class="ribbons" aria-hidden="true"><use href="#ribbons"/></svg>
+        <p>Tous tes visionnages,<br>au même endroit.</p>
+      </div>
+      <div class="sign-in-card">
+        <h1 id="auth-title">Connexion</h1>
+        <p id="auth-description"></p>
+        <form id="login-form">
+          <label>Identifiant<input id="login-username" required autocomplete="username" maxlength="64" autocapitalize="none"></label>
+          <label>Mot de passe<input id="login-password" required type="password" autocomplete="current-password" maxlength="256"></label>
+          <button class="primary" id="login-button">Se connecter</button>
+        </form>
+        <button class="button subtle" id="passkey-login" type="button" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="7" cy="12" r="4.5"/><path d="M12 12h10m-3 0v4m-4-4v3"/>
+          </svg>
+          Connexion par passkey
+        </button>
+        <a class="button subtle" id="oidc-login" href="/auth/oidc" hidden>Se connecter avec OpenID Connect</a>
+        <p class="feedback" id="login-feedback" role="status"></p>
+        <details class="forgot-password" id="forgot-password" hidden>
+          <summary>Mot de passe oublié ?</summary>
+          <form id="forgot-form">
+            <label>Identifiant du compte local<input id="forgot-username" required autocomplete="username" maxlength="64" autocapitalize="none"></label>
+            <button class="subtle">Envoyer un lien</button>
+          </form>
+          <p class="feedback" id="forgot-feedback" role="status"></p>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section class="shell sign-in" id="email-link" aria-labelledby="email-link-title" hidden>
+    <div class="panel sign-in-card">
+      <h1 id="email-link-title"></h1>
+      <form id="email-link-form">
+        <label id="reset-password-fields" hidden>Nouveau mot de passe
+          <input id="reset-password" type="password" minlength="12" maxlength="256" autocomplete="new-password">
+        </label>
+        <button class="primary" id="email-link-submit"></button>
+      </form>
+      <p class="feedback" id="email-link-feedback" role="status"></p>
+      <a class="button subtle" href="/">Retour à Scroblrr</a>
+    </div>
+  </section>
+  <p class="shell notice" id="connection-error" role="status" hidden>Le service scroblrr est indisponible. Recharge la page pour réessayer.</p>
+  <dialog id="private-dialog" aria-labelledby="private-label">
+    <div class="dialog-head"><h2 id="private-label">Mode privé</h2><form method="dialog"><button class="close" aria-label="Fermer" autofocus>×</button></form></div>
+    <form class="dialog-body" id="private-form">
+      <p>Suspends le suivi sur tous les lecteurs de ton compte. Les lectures pendant cette pause ne seront pas enregistrées.</p>
+      <label>Reprise automatique après
+        <select name="minutes">
+          <option value="15">15 minutes</option><option value="30">30 minutes</option>
+          <option value="60" selected>1 heure</option><option value="120">2 heures</option><option value="240">4 heures</option>
+        </select>
+      </label>
+      <p id="private-feedback" role="alert"></p>
+      <div class="watch-actions">
+        <button type="button" class="subtle" id="private-resume" hidden>Reprendre le suivi</button>
+        <button type="submit" class="primary" id="private-save">Activer le mode privé</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="media-dialog" aria-labelledby="media-label">
+    <div class="dialog-head"><h2 id="media-label">Fiche média</h2><form method="dialog"><button class="close" aria-label="Fermer la fiche" autofocus>×</button></form></div>
+    <div class="dialog-body">
+      <p id="media-message" role="status"></p>
+      <div id="media-detail"></div>
+    </div>
+  </dialog>
+  <dialog id="watch-dialog" aria-labelledby="watch-label">
+    <div class="dialog-head"><h2 id="watch-label">Modifier le visionnage</h2><form method="dialog"><button class="close" aria-label="Fermer">×</button></form></div>
+    <form class="dialog-body" id="watch-form">
+      <p class="stats-note" id="watch-context"></p>
+      <label>Titre du film ou de la série<input name="title" maxlength="200" required autofocus></label>
+      <label>Type<select name="kind"><option value="movie">Film</option><option value="episode">Épisode</option></select></label>
+      <fieldset id="watch-numbers">
+        <label>Saison<input name="season" type="number" min="0" max="1000" required></label>
+        <label>Épisode<input name="number" type="number" min="1" max="100000" required></label>
+      </fieldset>
+      <label>Identifiant TMDB (facultatif)<input name="tmdb" inputmode="numeric" pattern="[1-9][0-9]{0,11}"></label>
+      <p class="stats-note">Enregistrer relance l’identification et reprend les envois en attente vers les mêmes comptes. Les envois déjà effectués ou incertains ne sont pas répétés. Supprimer annule les envois restants.</p>
+      <p id="watch-error" role="alert"></p>
+      <div class="watch-actions">
+        <button type="button" class="subtle" id="watch-delete">Supprimer</button>
+        <button class="primary" id="watch-save">Enregistrer</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="search-dialog" aria-labelledby="search-title">
+    <div class="dialog-head"><h2 id="search-title">Bibliothèque</h2><form method="dialog"><button class="close" aria-label="Fermer">×</button></form></div>
+    <div class="dialog-body">
+      <input id="library-query" type="search" aria-label="Titre, service ou numéro d’épisode" placeholder="Titre, service ou S01E03…" maxlength="200" autocomplete="off" autofocus>
+      <label class="inline-checkbox repeat-filter"><input type="checkbox" id="repeat-filter">Titres revus uniquement</label>
+      <div role="status" id="library-count" class="stats-note"></div>
+      <ul class="library-results" id="library-results"></ul>
+      <nav id="library-pages" aria-label="Pages de la bibliothèque" hidden>
+        <button type="button" id="library-prev" class="subtle">Précédente</button>
+        <span id="library-page"></span>
+        <button type="button" id="library-next" class="subtle">Suivante</button>
+      </nav>
+    </div>
+  </dialog>
+  <dialog id="activity-dialog" aria-labelledby="activity-title">
+    <div class="dialog-head"><h2 id="activity-title">Activité des lecteurs</h2><form method="dialog"><button class="close" aria-label="Fermer">×</button></form></div>
+    <div class="dialog-body">
+      <div class="stats-modes" role="group" aria-label="Vue des lecteurs">
+        <button type="button" id="activity-sessions" aria-pressed="true">Chronologie</button>
+        <button type="button" id="activity-readers" aria-pressed="false">Fiabilité</button>
+      </div>
+      <p class="stats-note" id="activity-summary" role="status"></p>
+      <div id="activity-report"></div>
+    </div>
+  </dialog>
+  <dialog id="health-dialog" aria-labelledby="health-title">
+    <div class="dialog-head"><h2 id="health-title">Santé des services</h2><form method="dialog"><button class="close" aria-label="Fermer" autofocus>×</button></form></div>
+    <div class="dialog-body">
+      <p class="stats-note" role="status" id="health-message"></p>
+      <div class="health-actions">
+        <button type="button" id="activity-open" aria-haspopup="dialog" aria-controls="activity-dialog">Activité des lecteurs</button>
+        <a href="/api/diagnostic" download="scroblrr-diagnostic.json">Rapport anonyme</a>
+      </div>
+      <div id="health-content"></div>
+      <button id="health-refresh" type="button" class="subtle">Actualiser</button>
+    </div>
+  </dialog>
+  <dialog id="stats-dialog" aria-labelledby="stats-title">
+    <div class="dialog-head"><h2 id="stats-title">Statistiques</h2><form method="dialog"><button class="close" aria-label="Fermer les statistiques" autofocus>×</button></form></div>
+    <div class="dialog-body">
+      <div class="stats-modes" role="group" aria-label="Vue des statistiques">
+        <button type="button" id="stats-month" aria-pressed="true" aria-controls="stats-content">Activité</button>
+        <button type="button" id="stats-year" aria-pressed="false" aria-controls="year-content">Bilan annuel</button>
+      </div>
+      <p id="stats-message" role="status"></p>
+      <div id="year-content" hidden>
+        <div class="month-nav">
+          <button type="button" id="previous-year" aria-label="Année précédente">‹</button>
+          <h3 id="activity-year" aria-live="polite"></h3>
+          <button type="button" id="next-year" aria-label="Année suivante">›</button>
+        </div>
+        <div id="year-data" hidden>
+          <div class="stats-totals" id="year-totals"></div>
+          <p class="stats-note" id="year-coverage"></p>
+          <section class="annual-chart">
+            <h3>Activité mensuelle</h3>
+            <ol id="year-months" aria-label="Visionnages par mois"></ol>
+          </section>
+          <section class="annual-chart">
+            <h3>Heures de fin de lecture</h3>
+            <ol id="year-hours" aria-label="Visionnages par heure locale"></ol>
+          </section>
+          <div class="stats-columns">
+            <section><h3>Genres préférés</h3><p class="stats-note" id="genre-coverage"></p><ol id="year-genres"></ol></section>
+            <section><h3>Séries les plus vues</h3><ol id="year-series"></ol></section>
+          </div>
+        </div>
+      </div>
+      <div id="stats-content" hidden>
+        <div class="stats-totals" id="stats-totals"></div>
+        <p id="stats-coverage" class="stats-note"></p>
+        <section class="activity">
+          <div class="month-nav">
+            <button type="button" id="previous-month" aria-label="Mois précédent">‹</button>
+            <h3 id="activity-month" aria-live="polite"></h3>
+            <button type="button" id="next-month" aria-label="Mois suivant">›</button>
+          </div>
+          <div class="month-body">
+            <div class="calendar" id="calendar"></div>
+            <div>
+              <h4 id="month-total"></h4>
+              <p class="stats-note" id="month-time"></p>
+              <ol id="week-chart" aria-label="Visionnages par semaine"></ol>
+            </div>
+          </div>
+          <p class="stats-note">Sélectionne un jour coloré pour voir les titres terminés.</p>
+        </section>
+        <div class="stats-columns">
+          <section><h3>Plateformes du mois</h3><p class="stats-note">Créneaux des fins de lecture, en heure locale.</p><ol id="monthly-platforms"></ol></section>
+          <section><h3>Progression des séries</h3>
+            <p class="stats-note">Sélectionne une série pour voir les épisodes restants. Hors épisodes spéciaux.</p>
+            <ol id="series-progress"></ol>
+            <p class="stats-note" id="series-note" role="status"></p>
+            <button type="button" class="subtle" id="more-series" hidden>Voir la suite</button>
+          </section>
+          <section><h3>Toutes les plateformes</h3><ol id="stats-platforms"></ol></section>
+          <section><h3>Séries les plus vues</h3><ol id="stats-series"></ol></section>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="alerts-dialog" aria-labelledby="alerts-title">
+    <div class="dialog-head"><h2 id="alerts-title">Notifications</h2><form method="dialog"><button class="close" aria-label="Fermer les notifications" autofocus>×</button></form></div>
+    <div class="dialog-body">
+      <p id="alerts-summary" role="status"></p>
+      <ul id="alerts-list"></ul>
+      <section class="settings-section">
+        <h3>Identification des lectures</h3>
+        <label class="inline-checkbox"><input type="checkbox" id="alert-identification"> M’avertir si une identification reste bloquée plus de 24 h</label>
+        <p id="identification-feedback" role="status"></p>
+      </section>
+      <section class="settings-section">
+        <h3>Sorties des séries</h3>
+        <label class="inline-checkbox"><input type="checkbox" id="alert-releases"> M’avertir de la diffusion de nouveaux épisodes</label>
+        <p id="release-feedback" role="status"></p>
+      </section>
+      <section class="settings-section">
+        <h3>Notifications push</h3>
+        <p id="push-help" class="stats-note" role="status"></p>
+        <button type="button" class="subtle" id="push-toggle" hidden></button>
+      </section>
+      <section class="settings-section">
+        <h3>Alertes par e-mail</h3>
+        <label class="inline-checkbox"><input type="checkbox" id="alert-email"> Recevoir les nouvelles alertes</label>
+        <p id="alert-help" class="stats-note"></p>
+        <p id="alert-feedback" role="status"></p>
+      </section>
+    </div>
+  </dialog>
+  <dialog class="preferences" id="settings" aria-labelledby="settings-title">
+    <div class="preferences-rail">
+      <h2 id="settings-title">Paramètres</h2>
+      <div class="preferences-nav" id="settings-navigation" role="group" aria-labelledby="settings-title">
+        <button type="button" aria-controls="settings-connections" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14l4-4 M8 11l-2 2a4 4 0 0 0 6 6l2-2 M16 13l2-2a4 4 0 0 0-6-6l-2 2"/></svg>Connexions
+        </button>
+        <button type="button" aria-controls="settings-catalog" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h4v18H4z M11 3v18 M15 4l4 16 M3 21h18"/></svg>Catalogues
+        </button>
+        <button type="button" aria-controls="settings-ignored" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18 M9.5 5.3A10 10 0 0 1 12 5c6 0 10 7 10 7s-.9 1.6-2.6 3.3M6 7a18 18 0 0 0-4 5s4 7 10 7c2 0 3.6-.6 5-1.6M10 10a3 3 0 0 0 4 4"/></svg>Ignorés
+        </button>
+        <button type="button" aria-controls="settings-users" aria-pressed="false" id="users-nav" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 20v-1a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v1 M12 7.5a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0 M16 4a3.5 3.5 0 0 1 0 7 M18 14a5 5 0 0 1 4 5v1"/></svg>Utilisateurs
+        </button>
+      </div>
+    </div>
+    <form method="dialog" class="preferences-dismiss"><button class="close" aria-label="Fermer les paramètres" autofocus>×</button></form>
+    <div class="preferences-content">
+      <section id="settings-connections" class="settings-section" aria-labelledby="connections-title">
+        <h3 id="connections-title">Connexions</h3>
+        <p>Chaque visionnage terminé est envoyé à tous tes trackers connectés.</p>
+        <p class="feedback" id="settings-feedback" role="status"></p>
+        <div class="destination-list">
+          <details class="destination" id="simkl-connection" name="destinations">
+            <summary><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V9h4v10zM10 19V4h4v15zM17 19v-7h4v7z"/></svg></span><strong>SIMKL<small>Connexion par code</small></strong><span class="connection-status" id="simkl-state">Déconnecté</span></summary>
+            <form id="connect" class="connection-form">
+              <div id="simkl-client-fields">
+                <label for="client-id">Identifiant de l’application SIMKL AUTH V2</label>
+                <input id="client-id" required maxlength="128" autocomplete="off" spellcheck="false">
+                <a href="https://simkl.com/settings/developer/" target="_blank" rel="noopener">Créer une application SIMKL</a>
+              </div>
+              <button class="primary">Connecter SIMKL</button>
+            </form>
+            <div id="pin" hidden><a id="pin-link" target="_blank" rel="noopener">Autoriser sur SIMKL</a><code id="pin-code"></code></div>
+            <div class="connection-actions">
+              <button id="simkl-test" class="subtle" type="button" aria-label="Tester la connexion à SIMKL" hidden>Tester la connexion</button>
+              <button id="disconnect" class="subtle" type="button" hidden>Déconnecter</button>
+            </div>
+            <p class="feedback connection-result" id="simkl-result" role="status"></p>
+          </details>
+          <details class="destination" id="floppy-connection" name="destinations">
+            <summary><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h12l5 5v13H3V3z M8 3v6h7V3 M7 21v-8h10v8"/></svg></span><strong>Floppy<small>Clé API</small></strong><span class="connection-status" id="floppy-state">À configurer sur le serveur</span></summary>
+            <p id="floppy-unavailable" hidden>Configure <code>FLOPPY_URL</code> côté serveur pour proposer une instance.</p>
+            <form id="floppy-config" class="connection-form" hidden>
+              <label>Instance Floppy<select id="floppy-url" required></select></label>
+              <a id="floppy-visit" target="_blank" rel="noopener noreferrer">Ouvrir Floppy</a>
+              <label>Clé API<input id="floppy-key" type="password" required autocomplete="off" maxlength="512"></label>
+              <div class="connection-actions">
+                <button class="primary" type="submit" aria-label="Enregistrer Floppy">Enregistrer</button>
+                <button id="floppy-test" class="subtle" type="button" aria-label="Tester la connexion à Floppy">Tester la connexion</button>
+                <button id="floppy-disconnect" class="subtle" type="button" aria-label="Délier Floppy" hidden>Délier</button>
+              </div>
+              <p class="feedback connection-result" id="floppy-result" role="status"></p>
+            </form>
+          </details>
+          <details class="destination" id="yamtrack-connection" name="destinations">
+            <summary><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5"/></svg></span><strong>Yamtrack<small>Webhook Jellyfin</small></strong><span class="connection-status" id="yamtrack-state">À configurer sur le serveur</span></summary>
+            <p id="yamtrack-unavailable" hidden>Configure <code>YAMTRACK_URL</code> côté serveur pour proposer une instance.</p>
+            <form id="yamtrack-config" class="connection-form" hidden>
+              <label>Instance Yamtrack<select id="yamtrack-url" required></select></label>
+              <a id="yamtrack-visit" target="_blank" rel="noopener noreferrer">Ouvrir Yamtrack</a>
+              <label>Jeton du webhook Jellyfin<input id="yamtrack-token" type="password" required autocomplete="off" minlength="16" maxlength="256" aria-describedby="yamtrack-token-help"></label>
+              <small id="yamtrack-token-help" class="meta">Dans Yamtrack, ouvre Paramètres → Intégrations. Le jeton se trouve à la fin de l’URL du webhook Jellyfin.</small>
+              <div class="connection-actions">
+                <button class="primary" type="submit" aria-label="Enregistrer Yamtrack">Enregistrer</button>
+                <button id="yamtrack-test" class="subtle" type="button" aria-label="Tester la connexion à Yamtrack">Tester la connexion</button>
+                <button id="yamtrack-disconnect" class="subtle" type="button" aria-label="Délier Yamtrack" hidden>Délier</button>
+              </div>
+              <p class="feedback connection-result" id="yamtrack-result" role="status"></p>
+            </form>
+          </details>
+        </div>
+      </section>
+      <section id="settings-catalog" class="settings-section" aria-labelledby="catalog-title" hidden>
+        <h3 id="catalog-title">Catalogues</h3>
+        <p>Scroblrr identifie automatiquement tes films, séries et anime.</p>
+        <div class="catalog-list">
+          <div class="catalog-public">
+            <div>
+              <strong>Catalogues publics</strong>
+              <p><a href="https://www.wikidata.org/wiki/Wikidata:Data_access" target="_blank" rel="noopener">Wikidata</a> et <a href="https://www.tvmaze.com/api" target="_blank" rel="noopener">TVmaze</a> identifient les titres sans jeton.</p>
+            </div>
+            <span class="connection-status" id="catalog-public-state" hidden></span>
+          </div>
+          <details class="destination" id="catalog-connection">
+            <summary><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3z M10 9l5 3-5 3z"/></svg></span><strong>TMDB<small>Jeton de lecture API</small></strong><span class="connection-status" id="catalog-state">Facultatif</span></summary>
+            <form id="catalog-config" class="connection-form">
+              <label>Jeton de lecture API TMDB<input id="catalog-token" type="password" required autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="2048"></label>
+              <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">Ouvrir les réglages API de TMDB</a>
+              <div class="connection-actions">
+                <button class="primary" type="submit" id="catalog-save">Ajouter le jeton</button>
+                <button id="catalog-test" class="subtle" type="button" aria-label="Tester la connexion à TMDB">Tester la connexion</button>
+                <button class="subtle" id="catalog-disconnect" type="button" hidden>Retirer le jeton</button>
+              </div>
+              <p class="feedback connection-result" id="catalog-result" role="status"></p>
+              <p class="feedback" id="catalog-feedback" role="status"></p>
+            </form>
+          </details>
+        </div>
+      </section>
+      <section id="settings-ignored" class="settings-section" aria-labelledby="ignored-heading" hidden>
+        <h3 id="ignored-heading">Titres ignorés <span id="ignored-count" class="count"></span></h3>
+        <p>Ces titres sont exclus de ton historique et des synchronisations sur tous tes lecteurs.</p>
+        <div class="preferences-empty" id="ignored-empty">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18 M9.5 5.3A10 10 0 0 1 12 5c6 0 10 7 10 7s-.9 1.6-2.6 3.3M6 7a18 18 0 0 0-4 5s4 7 10 7c2 0 3.6-.6 5-1.6M10 10a3 3 0 0 0 4 4"/></svg>
+          <strong>Aucun titre ignoré</strong>
+          <p>Depuis « En cours », choisis d’ignorer un film ou une série entière.</p>
+        </div>
+        <ul id="ignored-list"></ul>
+        <p id="ignored-feedback" role="status"></p>
+      </section>
+      <div id="settings-users" class="settings-pane" hidden>
+        <section class="settings-section user-management" aria-labelledby="accounts-title">
+          <div class="user-management-header">
+            <h3 id="accounts-title">Utilisateurs</h3>
+            <button type="button" class="primary" id="account-add" aria-label="Ajouter un utilisateur" aria-controls="account-create" aria-expanded="false">
+              Ajouter
+            </button>
+          </div>
+          <form id="account-create" class="user-create" hidden>
+            <div class="fields">
+              <label>Identifiant<input id="new-username" required minlength="3" maxlength="64" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+              <label>Mot de passe initial<input id="new-password" required type="password" minlength="12" maxlength="256" autocomplete="new-password"></label>
+            </div>
+            <button class="primary" type="submit">Créer le compte local</button>
+          </form>
+          <p class="feedback" id="account-feedback" role="status"></p>
+          <p class="feedback" id="account-list-status" role="status"></p>
+          <ul class="user-list" id="account-list" aria-labelledby="accounts-title"></ul>
+        </section>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="preferences" id="account" aria-labelledby="account-title">
+    <div class="preferences-rail">
+      <h2 id="account-title">Mon compte</h2>
+      <div class="preferences-nav" id="account-navigation" role="group" aria-labelledby="account-title">
+        <button type="button" aria-controls="account-profile" aria-pressed="true">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 21v-2a6 6 0 0 0-6-6h-4a6 6 0 0 0-6 6v2 M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>Profil
+        </button>
+        <button type="button" aria-controls="account-security" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 4 9 8 11 4-2 8-6 8-11V5z M9 12l2 2 4-4"/></svg>Sécurité
+        </button>
+        <button type="button" aria-controls="account-appearance" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3z M8 21h8M12 17v4"/></svg>Apparence
+        </button>
+      </div>
+    </div>
+    <form method="dialog" class="preferences-dismiss"><button class="close" aria-label="Fermer mon compte" autofocus>×</button></form>
+    <div class="preferences-content">
+      <section class="settings-section" id="account-profile" aria-labelledby="profile-title">
+        <h3 id="profile-title">Profil</h3>
+        <div class="profile-banner">
+          <svg class="ribbons" aria-hidden="true"><use href="#ribbons"/></svg>
+          <span class="account-avatar" id="profile-avatar" aria-hidden="true"></span>
+          <div><strong id="profile-name"></strong><small id="profile-role"></small></div>
+        </div>
+        <form id="profile-form">
+          <fieldset id="profile-fields" disabled>
+            <label id="profile-username-field" hidden>Identifiant
+              <input id="profile-username" autocomplete="username" minlength="3" maxlength="64" autocapitalize="none" spellcheck="false">
+            </label>
+            <label for="profile-email">Adresse e-mail</label>
+            <input id="profile-email" type="email" autocomplete="email" maxlength="254" aria-describedby="profile-email-status">
+            <div class="email-summary">
+              <p id="profile-email-status"></p>
+              <button type="button" id="profile-verify" hidden>Vérifier mon adresse</button>
+            </div>
+            <label id="profile-password-field" hidden>Mot de passe actuel
+              <input id="profile-password" type="password" autocomplete="current-password" maxlength="256" placeholder="Confirmer les modifications">
+            </label>
+            <label class="preference-switch">
+              <span>Avatar Gravatar<small>Utiliser l’image associée à mon adresse e-mail.</small></span>
+              <input type="checkbox" id="profile-gravatar" role="switch">
+            </label>
+            <button class="primary" type="submit">Enregistrer le profil</button>
+          </fieldset>
+        </form>
+        <p class="feedback" id="profile-feedback" role="status"></p>
+      </section>
+      <section class="settings-section" id="account-security" aria-labelledby="security-title" hidden>
+        <h3 id="security-title">Sécurité</h3>
+        <p id="security-help">Gère les moyens de connexion à ton compte.</p>
+        <div class="security-methods">
+          <details class="destination" name="security" id="account-password" hidden>
+            <summary><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 15v2"/></svg></span><strong>Mot de passe<small>Modifier le mot de passe local</small></strong></summary>
+            <form id="password-form">
+              <div class="fields">
+                <label>Mot de passe actuel<input id="previous-password" required type="password" autocomplete="current-password" maxlength="256"></label>
+                <label>Nouveau mot de passe<input placeholder="12 caractères minimum" id="next-password" required type="password" minlength="12" maxlength="256" autocomplete="new-password"></label>
+              </div>
+              <button class="primary">Modifier le mot de passe</button>
+            </form>
+            <p class="feedback" id="password-feedback" role="status"></p>
+          </details>
+          <details class="destination" name="security" id="account-passkeys" hidden>
+            <summary><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13a6 6 0 1 1-3-3l7-7h3v4h-3v3h-3z M7 17h.1"/></svg></span><strong>Passkeys<small id="passkey-state">Se connecter sans mot de passe</small></strong></summary>
+            <ul id="passkey-list" aria-label="Passkeys enregistrées"></ul>
+            <form id="passkey-form">
+              <label>Nom de la passkey (facultatif)<input id="passkey-name" maxlength="64" autocomplete="off"></label>
+              <label>Mot de passe actuel<input id="passkey-password" required type="password" maxlength="256" autocomplete="current-password"></label>
+              <button class="primary">Ajouter une passkey</button>
+            </form>
+            <p id="passkey-feedback" class="feedback" role="status"></p>
+          </details>
+          <details class="destination" name="security" id="account-oidc" hidden>
+            <summary><span class="service-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14l4-4 M8 11l-2 2a4 4 0 0 0 6 6l2-2 M16 13l2-2a4 4 0 0 0-6-6l-2 2"/></svg></span><strong>OpenID Connect<small id="oidc-link-state">Associer un fournisseur</small></strong></summary>
+            <form id="oidc-link-form">
+              <label>Mot de passe actuel
+                <input id="oidc-link-password" type="password" required autocomplete="current-password" maxlength="256">
+              </label>
+              <button class="primary">Lier OpenID Connect</button>
+            </form>
+            <p class="feedback" id="oidc-link-feedback" role="status"></p>
+          </details>
+        </div>
+        <p id="passkey-unavailable" hidden>Les passkeys nécessitent un navigateur compatible sur localhost ou en HTTPS.</p>
+      </section>
+      <section class="settings-section" id="account-appearance" aria-labelledby="appearance-title" hidden>
+        <h3 id="appearance-title">Apparence</h3>
+        <p>Le thème choisi s’applique à ce navigateur.</p>
+        <div class="theme-choices" role="group" aria-label="Thème du site">
+          <button type="button" class="theme-choice" id="theme-light" aria-pressed="false">
+            <span class="theme-preview" aria-hidden="true"><svg class="ribbons"><use href="#ribbons"/></svg></span>
+            Clair
+          </button>
+          <button type="button" class="theme-choice" id="theme-dark" aria-pressed="false">
+            <span class="theme-preview" aria-hidden="true"><svg class="ribbons"><use href="#ribbons"/></svg></span>
+            Sombre
+          </button>
+        </div>
+        <label class="preference-switch" id="theme-system-label" hidden>
+          <span>Suivre le système<small>Adapter le thème aux réglages de ton appareil.</small></span>
+          <input type="checkbox" id="theme-system" role="switch">
+        </label>
+        <label class="preference-switch">
+          <span>Mode anti-spoiler<small>Masquer les titres, résumés et images des épisodes à découvrir.</small></span>
+          <input type="checkbox" id="hide-spoilers" role="switch">
+        </label>
+        <p id="spoiler-feedback" role="status"></p>
+        <h3>Accueil</h3>
+        <p>Choisis les sections visibles et leur ordre sur tous tes appareils.</p>
+        <ol id="layout-options" aria-label="Ordre des sections de l’accueil"></ol>
+        <button type="button" class="subtle" id="layout-reset">Rétablir l’accueil par défaut</button>
+        <p id="layout-feedback" class="feedback" role="status"></p>
+        <h3>Application mobile</h3>
+        <p id="install-help" class="stats-note" role="status"></p>
+        <button type="button" class="subtle" id="install-app" hidden>Installer Scroblrr</button>
+      </section>
+    </div>
+  </dialog>
+  <template id="passkey-template">
+    <li>
+      <div><strong></strong><time></time></div>
+      <button type="button" class="icon-button" title="Supprimer la passkey">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 6h18M9 6V3h6v3M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14M10 10v7m4-7v7"/>
+        </svg>
+      </button>
+    </li>
+  </template>
+  <template id="device-pair-icon">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M10 13.5a4.5 4.5 0 0 0 6.4 0l3.1-3.1a4.5 4.5 0 0 0-6.4-6.4l-1.6 1.6"/>
+      <path d="M14 10.5a4.5 4.5 0 0 0-6.4 0l-3.1 3.1a4.5 4.5 0 0 0 6.4 6.4l1.6-1.6"/>
+    </svg>
+  </template>
+  <dialog id="pairing" aria-labelledby="pairing-title">
+    <div class="dialog-head"><h2 id="pairing-title">Appairer un appareil</h2><button class="close" id="pairing-close" type="button" aria-label="Fermer l’appairage">×</button></div>
+    <div class="dialog-body">
+      <h3 id="pairing-device"></h3>
+      <p class="feedback" id="pairing-status" role="status"></p>
+      <form id="pairing-form" hidden>
+        <label>Code affiché sur l’Apple TV
+          <input id="pairing-pin" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" required>
+        </label>
+        <button class="primary">Confirmer le code</button>
+      </form>
+    </div>
+  </dialog>
+</body>
+</html>

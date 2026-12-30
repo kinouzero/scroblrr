@@ -1,0 +1,33 @@
+name: scroblrr
+
+services:
+  scroblrr:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      SCROBLRR_BACKUP_DIR: /backups
+      STREAMRR_KEY_DIR: /keys
+      STREAMRR_LOCAL_PORT: ${SCROBLRR_PORT:-8787}
+    logging:
+      driver: json-file
+      options:
+        max-file: '3'
+        max-size: 5m
+    ports:
+      - '127.0.0.1:${SCROBLRR_PORT:-8787}:8080'
+    restart: always
+    volumes:
+      - backups:/backups
+      - data:/data
+      - keys:/keys
+
+volumes:
+  backups:
+
+  data:
+    external: ${SCROBLRR_DATA_VOLUME_EXTERNAL:-false}
+    name: ${SCROBLRR_DATA_VOLUME:-scroblrr_data}
+
+  keys:

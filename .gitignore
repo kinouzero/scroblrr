@@ -1,0 +1,25 @@
+# Runtime state and local configuration
+/data/
+/backups/
+*.sqlite
+*.sqlite-*
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.token
+*.gcm
+/secrets/
+/keys/
+*.log
+
+# Local dependencies and build output
+/node_modules/
+/coverage/
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
